@@ -3,12 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="masthead">
+  <div class="brand"><span class="blip"></span> TOKEN RADAR</div>
+  <div class="masthead-meta" id="meta"></div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Which protocols are worth farming before a token exists?</h1>
+    <p id="lede"></p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="controls" aria-label="Board controls">
+    <input id="q" type="search" placeholder="Search protocol, category or chain" aria-label="Search">
+    <select id="cat" aria-label="Category filter"></select>
+    <select id="sort" aria-label="Sort order">
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+      <option value="age">Sort: age without token</option>
+      <option value="confidence">Sort: confidence</option>
+    </select>
+    <button id="tab-live" type="button">Live-token protocols</button>
+  </section>
+  <section id="board-wrap"></section>
+  <section class="model-note" id="model-note"></section>
+</main>
+<dialog id="detail" aria-labelledby="detail-name"></dialog>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
